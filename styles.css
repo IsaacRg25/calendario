@@ -1,0 +1,647 @@
+:root {
+  --bg-paris-night: #091122;
+  --bg-paris-twilight: #162647;
+  --card-bordeaux: #6d182b;
+  --card-bordeaux-light: #8f223b;
+  --card-navy: #1b3154;
+  --card-navy-light: #274473;
+  --champagne: #e6c373;
+  --champagne-light: #f7e4b2;
+  --ivory: #fbf8f1;
+  --ink-dark: #182030;
+  --shadow-soft: 0 12px 28px rgba(3, 8, 20, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 10%, var(--bg-paris-twilight) 0%, var(--bg-paris-night) 82%);
+  color: var(--ivory);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.paris-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.eiffel-silhouette {
+  height: 82vh;
+  width: auto;
+  color: rgba(230, 195, 115, 0.055);
+}
+
+/* Cabecera */
+.app-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.subtitle {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--champagne);
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+  font-weight: 700;
+  color: var(--ivory);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  line-height: 1.05;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.progress-pill {
+  background: rgba(230, 195, 115, 0.12);
+  border: 1px solid rgba(230, 195, 115, 0.45);
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--champagne-light);
+}
+
+.btn-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ivory);
+  border: 1px solid rgba(230, 195, 115, 0.28);
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn-danger:hover {
+  background: rgba(143, 34, 59, 0.5);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot.preview {
+  background: #6ee7b7;
+  box-shadow: 0 0 8px #6ee7b7;
+}
+
+.dot.strict {
+  background: var(--champagne);
+  box-shadow: 0 0 8px var(--champagne);
+}
+
+/* Cuadrícula responsiva para tablet */
+.calendar-wrapper {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.5rem 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.calendar-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .calendar-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-header { padding: 1rem 1.25rem; }
+  .calendar-wrapper { padding: 0.5rem 1.25rem 2rem; }
+  .calendar-grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+}
+
+/* Tarjetas del calendario */
+.day-card {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  perspective: 1000px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.day-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: var(--ivory);
+  color: var(--ink-dark);
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--champagne);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.day-preview-emoji {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 0.25rem;
+}
+
+.day-preview-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-dark);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.day-door {
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--card-navy-light), var(--card-navy));
+  border: 1.5px solid rgba(230, 195, 115, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 0 5px rgba(9, 17, 34, 0.22);
+}
+
+.day-door::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 195, 115, 0.32);
+  pointer-events: none;
+}
+
+.day-card:nth-child(even) .day-door {
+  background: linear-gradient(145deg, var(--card-bordeaux-light), var(--card-bordeaux));
+}
+
+.day-card:nth-child(6n) .day-door {
+  background: linear-gradient(145deg, #c9a14a, #8c6a22);
+}
+
+.day-number {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  color: var(--champagne-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.day-card:nth-child(6n) .day-number {
+  color: var(--ivory);
+}
+
+.day-lock-icon {
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.day-card.opened .day-door {
+  transform: rotateY(-112deg);
+  pointer-events: none;
+}
+
+.day-card.locked .day-door {
+  filter: grayscale(0.35) brightness(0.8);
+}
+
+.day-card.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Modal General */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(5, 10, 22, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink-dark);
+  width: 100%;
+  max-width: 620px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  border: 2.5px solid var(--champagne);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(24, 32, 48, 0.08);
+  font-size: 1.5rem;
+  color: var(--ink-dark);
+  cursor: pointer;
+}
+
+.modal-badge {
+  display: inline-block;
+  background: var(--bg-paris-twilight);
+  color: var(--champagne-light);
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.modal-card h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--bg-paris-night);
+  margin-bottom: 0.3rem;
+}
+
+.modal-subtitle {
+  font-size: 0.96rem;
+  color: #475569;
+  margin-bottom: 1.25rem;
+}
+
+.modal-dynamic-body {
+  margin-bottom: 1.4rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--card-bordeaux-light), var(--card-bordeaux));
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --- MÓDULO 1: VÍDEO INTRO --- */
+.video-box {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 2px solid var(--champagne);
+}
+
+.video-box video {
+  width: 100%;
+  max-height: 340px;
+  display: block;
+}
+
+.placeholder-box {
+  padding: 2.2rem 1.2rem;
+  background: #f1ede4;
+  border: 2px dashed #c8a961;
+  border-radius: 16px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* --- MÓDULO 2: FOTOMATÓN DESLIZANTE --- */
+.photobooth-container {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  border: 1px solid #e2d9c5;
+}
+
+.photobooth-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 1rem;
+  scrollbar-width: none;
+}
+
+.photobooth-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  background: #fdfbf7;
+  padding: 0.75rem 0.75rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #e5dec9;
+}
+
+.photo-slide img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e2e8f0;
+  margin-bottom: 0.75rem;
+}
+
+.photo-caption {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bg-paris-night);
+}
+
+.photobooth-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.85rem;
+  gap: 0.5rem;
+}
+
+.btn-small {
+  background: var(--bg-paris-twilight);
+  color: var(--champagne-light);
+  border: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- MÓDULO 5: JUEGO FLAPPY DOG --- */
+.game-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--champagne);
+  background: #13223f;
+}
+
+#flappy-canvas {
+  display: block;
+  width: 100%;
+  height: 310px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 17, 34, 0.82);
+  color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.game-overlay[hidden] {
+  display: none;
+}
+
+.game-overlay h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.8rem;
+  color: var(--champagne-light);
+  margin-bottom: 0.5rem;
+}
+
+.game-overlay p {
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  max-width: 380px;
+  line-height: 1.45;
+}
+
+/* --- MÓDULO 6: HISTORIA CON FOTOS --- */
+.story-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.1rem;
+  border: 1px solid #e2d9c5;
+}
+
+.story-card img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.9rem;
+  background: #e2e8f0;
+}
+
+.story-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #262e3d;
+  min-height: 4.5rem;
+}
+
+/* --- MÓDULO 10: RASCA Y GANA PARÍS --- */
+.scratch-container {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2.5px solid var(--champagne);
+  user-select: none;
+  touch-action: none;
+}
+
+.scratch-prize {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #162647, #6d182b);
+  color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.scratch-prize .big-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.4rem;
+}
+
+.scratch-prize h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  color: var(--champagne-light);
+  margin-bottom: 0.35rem;
+}
+
+#scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  transition: opacity 0.6s ease;
+}
+
+/* --- TARJETA REGALO NORMAL --- */
+.gift-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.35rem;
+  border: 1px solid #e2d9c5;
+}
+
+.gift-emoji {
+  font-size: 3.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.gift-text {
+  font-size: 1.03rem;
+  line-height: 1.6;
+  color: #2c3545;
+  margin-bottom: 0.9rem;
+}
+
+.gift-image {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 0.6rem;
+}
+
+.gift-note {
+  background: rgba(230, 195, 115, 0.22);
+  border-left: 3.5px solid var(--champagne);
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: left;
+  color: #262e3d;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--bg-paris-night);
+  color: var(--champagne-light);
+  border: 1px solid var(--champagne);
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  z-index: 30;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}

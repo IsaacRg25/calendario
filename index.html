@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Noël à Paris — Nuestro Calendario</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Silueta Torre Eiffel -->
+  <div class="paris-backdrop" aria-hidden="true">
+    <svg class="eiffel-silhouette" viewBox="0 0 200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M98 10H102L104 45H96L98 10Z" fill="currentColor"/>
+      <path d="M95 45H105L109 130H91L95 45Z" fill="currentColor"/>
+      <rect x="86" y="130" width="28" height="8" rx="2" fill="currentColor"/>
+      <path d="M89 138H111L122 245H78L89 138Z" fill="currentColor"/>
+      <rect x="70" y="245" width="60" height="10" rx="2" fill="currentColor"/>
+      <path d="M74 255H126L158 405H132C126 365 114 345 100 345C86 345 74 365 68 405H42L74 255Z" fill="currentColor"/>
+      <rect x="34" y="405" width="132" height="8" rx="2" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <header class="app-header">
+    <div class="title-block">
+      <span class="subtitle">✦ Édition Spéciale • Paris ✦</span>
+      <h1>Noël à Paris</h1>
+    </div>
+
+    <div class="controls-bar">
+      <div class="progress-pill" id="progress-text">0 / 24 abiertos</div>
+
+      <button type="button" class="btn-control" id="toggle-mode-btn">
+        <span id="mode-indicator" class="dot preview"></span>
+        <span id="mode-label">Modo Vista Previa</span>
+      </button>
+
+      <button type="button" class="btn-control btn-danger" id="reset-btn">
+        Reiniciar
+      </button>
+    </div>
+  </header>
+
+  <main class="calendar-wrapper">
+    <section class="calendar-grid" id="calendar-grid" aria-label="Casillas del calendario de adviento"></section>
+  </main>
+
+  <!-- Modal dinámico para cada tipo de regalo -->
+  <div class="modal-backdrop" id="surprise-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-modal-btn" aria-label="Cerrar">&times;</button>
+      <div class="modal-badge" id="modal-day-badge">1 Décembre</div>
+      <h2 id="modal-title">Título</h2>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+
+      <!-- Contenedor dinámico donde se inyecta vídeo, fotomatón, juego, rasca, historia o texto -->
+      <div id="modal-dynamic-body" class="modal-dynamic-body"></div>
+
+      <button type="button" class="btn-primary" id="modal-done-btn">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Primero los datos de tus regalos, luego la lógica -->
+  <script src="regalos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
