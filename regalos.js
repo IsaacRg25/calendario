@@ -9,8 +9,8 @@ const REGALOS = [
     emoji: '🎬',
     title: 'Un pequeño video introductorio al regalo...',
     subtitle: 'Un pequeño mensaje antes de abrir el resto de días',
-    videoSrc: 'assets/intro.mp4', // <-- Pon aquí la ruta de tu vídeo cuando lo grabes
-    fallbackText: 'Aquí irá tu vídeo de introducción (guarda el archivo como assets/intro.mp4).'
+    videoSrc: 'assets/video3.mp4', 
+    fallbackText: 'Aquí irá vídeo de introducción.'
   },
 
   // DÍA 2: Fotomatón deslizante con 3 fotos y 2 vídeos
@@ -83,7 +83,7 @@ const REGALOS = [
     crashMessage: ' El perrito acercó el mechero a la bombona al chocar... ¡Dale otra oportunidad y conduce mejor -_-!💥',
     winHint: '¡Toca la pantalla para conducir y evitar que explote la bombona!'
   },
-  // DÍA 6: Historia con fotos (pendiente de que me cuentes de qué trata)
+  
   // DÍA 6: Historia retro de intriga en el piso
   {
     day: 6,
@@ -127,7 +127,7 @@ const REGALOS = [
     emoji: '🕯️',
     title: 'Sorpresa del Día 8',
     subtitle: 'Próximamente...',
-    text: 'Casilla reservada para el siguiente regalo que elijamos.',
+    text: '  otra casilla reservada para el siguiente regalo que elijamos.',
     note: 'Aún por definir.'
   },
 
@@ -138,8 +138,8 @@ const REGALOS = [
     emoji: '🧶',
     title: 'Figuritas de Ganchillo',
     subtitle: 'Puntada a puntada',
-    text: 'Unas pequeñas figuritas tejidas a ganchillo con muchísimo cariño. ¡Ya tienes nuevos compañeros de estantería!',
-    note: '¡Hora de descubrir qué personajillos son!'
+    text: 'Unas pequeñas figuritas tejidas a ganchillo con muchísimo cariño.(se intentará jajaj)',
+    note: ':)'
   },
 
   // DÍA 10: Rasca y Gana -> Viaje a París
@@ -151,7 +151,7 @@ const REGALOS = [
     subtitle: 'Rasca con el dedo sobre la tarjeta dorada',
     prizeEmoji: '✈️🗼',
     prizeTitle: '¡Nos vamos a París!',
-    prizeText: 'Vale por un viaje juntos a París para ver las luces, pasear por el Sena y vivir nuestra propia aventura.'
+    prizeText: 'Vale por un viaje juntos a París para ver las luces, pasear por el Sena o muchas cosas mas (voy a dejar el orgullo y si un dia quieres vamos... -.- )'
   },
 
   // DÍA 11: Personaje de croqueta
@@ -162,7 +162,7 @@ const REGALOS = [
     emoji: '🥟',
     title: '¡Tu Personaje Croqueta!',
     subtitle: 'Toca sobre la croqueta para interactuar con ella',
-    text: 'Crujiente por fuera, tierna por dentro y con boina parisina. ¡Tócala para ver qué hace!',
+    text: 'Crujiente por fuera, tierna por dentro y con boina parisina. ¡Tócala!',
     phrases: [
       '¡Bonjour! Soy tu croqueta oficial de París 🥐✨',
       '¡Qué alegría verte por aquí! ❤️',
@@ -178,9 +178,9 @@ const REGALOS = [
     type: 'gift',
     emoji: '🎨',
     title: 'Figuritas con Limpiapipas',
-    subtitle: 'Arte retorcido con mucho estilo',
+    subtitle: 'Arte abstracto  :p',
     text: 'Más creaciones hechas a mano con limpiapipas para ampliar tu colección especial de este Adviento.',
-    note: '¡Mira bien todos los detalles!'
+    note: 'espero que te gusten ;)'
   },
 
   // DÍAS 13 al 24 (Huecos listos para cuando me digas el resto)
